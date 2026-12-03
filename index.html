@@ -13,8 +13,8 @@
     --border: #414b59;
     --text: #e7eaf0;
     --muted: #aab3c0;
-    --accent: #c59b54;
-    --danger: #e05b5b;
+    --gold: #c59b54;
+    --red: #d65b5b;
     --green: #70bd82;
 }
 
@@ -28,25 +28,22 @@ body {
 }
 
 header {
-    padding: 25px;
-    text-align: center;
     background: #080a0e;
-    border-bottom: 3px solid var(--accent);
+    text-align: center;
+    padding: 25px;
+    border-bottom: 3px solid var(--gold);
 }
 
 header h1 {
-    margin: 0;
-    color: var(--accent);
+    color: var(--gold);
     letter-spacing: 3px;
+    margin: 0;
 }
 
-header p {
-    color: var(--muted);
-    margin-bottom: 0;
-}
+header p { color: var(--muted); }
 
 main {
-    max-width: 1200px;
+    max-width: 1250px;
     margin: auto;
     padding: 20px;
 }
@@ -59,15 +56,15 @@ main {
     margin-bottom: 20px;
 }
 
-h2, h3 {
-    color: var(--accent);
+h2, h3, h4 {
+    color: var(--gold);
     margin-top: 0;
 }
 
 label {
     display: block;
-    margin: 10px 0 5px;
     color: var(--muted);
+    margin: 10px 0 5px;
 }
 
 input, select, button {
@@ -79,120 +76,172 @@ input, select, button {
     font-size: 14px;
 }
 
-input, select {
-    width: 100%;
+input, select { width: 100%; }
+
+input[type="checkbox"] {
+    width: auto;
+    margin-right: 7px;
 }
 
 button {
     cursor: pointer;
-    margin-top: 10px;
+    margin-top: 8px;
 }
 
-button:hover {
-    border-color: var(--accent);
-}
+button:hover { border-color: var(--gold); }
 
 button.primary {
     background: #70552e;
-    border-color: var(--accent);
+    border-color: var(--gold);
 }
 
 button.remove {
     background: #542c2c;
-    border-color: var(--danger);
+    border-color: var(--red);
 }
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
     gap: 12px;
 }
 
 .ship {
-    background: var(--panel2);
+    background: #171c23;
     border: 1px solid var(--border);
-    border-radius: 7px;
-    padding: 15px;
-    margin-top: 12px;
+    border-radius: 8px;
+    padding: 17px;
+    margin-top: 15px;
 }
 
-.ship.capital {
-    border: 2px solid var(--accent);
+.ship.capital { border: 2px solid var(--gold); }
+
+.ship-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
-.ship h3 {
-    margin-bottom: 5px;
-}
+.ship-header h3 { margin-bottom: 3px; }
 
-.ship small {
+.ship-type {
     color: var(--muted);
+    font-size: 13px;
+}
+
+.datasheet {
+    border: 1px solid var(--gold);
+    margin-top: 15px;
+    background: #11161c;
+}
+
+.datasheet-title {
+    background: #70552e;
+    color: white;
+    padding: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
 }
 
 .stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-    gap: 8px;
-    margin: 12px 0;
+    grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+    gap: 1px;
+    background: var(--border);
 }
 
 .stat {
-    background: #151a21;
-    padding: 9px;
-    border-radius: 5px;
+    background: #202630;
+    padding: 11px 5px;
     text-align: center;
 }
 
 .stat strong {
     display: block;
-    color: var(--accent);
-    font-size: 18px;
+    color: var(--gold);
+    font-size: 21px;
 }
 
-.deck-list {
-    margin-top: 10px;
-    padding: 10px;
-    background: #151a21;
+.stat span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+    text-transform: uppercase;
+}
+
+.profile-section {
+    padding: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.weapon {
+    background: #202630;
+    border: 1px solid #485363;
+    margin: 9px 0;
+    padding: 12px;
     border-radius: 5px;
 }
 
-.deck-entry {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    padding: 5px 0;
-    border-bottom: 1px solid var(--border);
+.weapon h4 { margin-bottom: 8px; }
+
+.weapon-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(75px, 1fr));
+    gap: 5px;
 }
 
-.deck-entry:last-child {
-    border-bottom: none;
+.weapon-stat {
+    background: #11161c;
+    text-align: center;
+    padding: 7px 3px;
 }
 
-.deck-entry button {
-    margin: 0;
-    padding: 4px 8px;
+.weapon-stat strong {
+    display: block;
+    color: var(--gold);
+    font-size: 17px;
 }
+
+.weapon-stat span {
+    color: var(--muted);
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.weapon-description {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 9px;
+}
+
+.upgrade-box {
+    background: #202630;
+    border-left: 3px solid var(--gold);
+    padding: 12px;
+    margin: 10px 0;
+}
+
+.upgrade-box label { color: var(--text); }
 
 .rule {
+    background: var(--panel2);
+    border-left: 3px solid var(--gold);
     padding: 10px;
     margin: 8px 0;
-    background: var(--panel2);
-    border-left: 3px solid var(--accent);
-    border-radius: 3px;
+    line-height: 1.5;
 }
 
-.rule strong {
-    color: var(--accent);
-}
+.rule strong { color: var(--gold); }
 
-#total {
-    font-size: 26px;
-    color: var(--accent);
-}
+.muted { color: var(--muted); }
 
 .warning {
-    color: var(--danger);
+    color: var(--red);
     font-weight: bold;
+    line-height: 1.6;
 }
 
 .success {
@@ -200,14 +249,34 @@ button.remove {
     font-weight: bold;
 }
 
-.muted {
-    color: var(--muted);
+.points {
+    color: var(--gold);
+    font-size: 25px;
+    font-weight: bold;
 }
+
+.deck-entry {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 7px;
+    border-bottom: 1px solid var(--border);
+}
+
+.deck-entry button { margin: 0; }
 
 footer {
     text-align: center;
-    color: var(--muted);
     padding: 20px;
+    color: var(--muted);
+}
+
+@media print {
+    body { background: white; color: black; }
+    .panel, .ship { break-inside: avoid; }
+    button, select, input, .no-print { display: none !important; }
+    .panel, .ship, .datasheet { border-color: #555; }
 }
 </style>
 </head>
@@ -216,10 +285,12 @@ footer {
 
 <header>
     <h1>FIRE IN THE VOID</h1>
-    <p>Fleet Builder</p>
+    <p>Fleet Builder — Ship Datasheets</p>
 </header>
 
 <main>
+
+<!-- FLEET SETTINGS -->
 
 <section class="panel">
     <h2>Fleet Configuration</h2>
@@ -242,57 +313,76 @@ footer {
         </div>
     </div>
 
-    <div id="factionRules" class="panel" style="margin-top:15px"></div>
+    <div id="factionRules" style="margin-top:20px"></div>
 </section>
+
+
+<!-- FLEET SUMMARY -->
 
 <section class="panel">
     <h2>Fleet Overview</h2>
 
     <div class="grid">
         <div class="stat">
-            <strong id="total">0</strong>
-            Points Used
+            <strong id="totalPoints">0</strong>
+            <span>Points Used</span>
         </div>
 
         <div class="stat">
-            <strong id="remaining">1000</strong>
-            Points Remaining
+            <strong id="remainingPoints">1000</strong>
+            <span>Points Remaining</span>
         </div>
 
         <div class="stat">
             <strong id="shipCount">0</strong>
-            Ships
+            <span>Total Ships</span>
         </div>
 
         <div class="stat">
             <strong id="groupCount">0</strong>
-            Battle Groups
+            <span>Battle Groups</span>
         </div>
     </div>
 
     <p id="validation"></p>
 </section>
 
+
+<!-- BATTLE GROUPS -->
+
 <section class="panel">
     <h2>Battle Groups</h2>
+    <p class="muted">
+        Each Battle Group must contain 3–10 ships.
+        Heavy: maximum 2. Medium: maximum 3. Light: maximum 5.
+    </p>
+
     <button class="primary" onclick="addGroup()">+ Add Battle Group</button>
     <div id="groups"></div>
 </section>
 
+
+<!-- REFERENCE -->
+
 <section class="panel">
-    <h2>Ship Profiles</h2>
-    <div id="profiles"></div>
+    <h2>Ship Reference Profiles</h2>
+    <div id="shipReference"></div>
 </section>
 
 <section class="panel">
-    <h2>Deck Profiles</h2>
-    <div id="deckProfiles"></div>
+    <h2>Weapon Reference Profiles</h2>
+    <div id="weaponReference"></div>
 </section>
 
+
+<!-- EXPORT -->
+
 <section class="panel">
-    <h2>Export Fleet</h2>
-    <button class="primary" onclick="exportFleet()">Export Fleet as JSON</button>
+    <h2>Export / Import Fleet</h2>
+
+    <button class="primary" onclick="exportFleet()">Export Fleet JSON</button>
     <button onclick="window.print()">Print Fleet</button>
+
     <label>Import Fleet JSON</label>
     <input type="file" id="importFile" accept=".json" onchange="importFleet(event)">
 </section>
@@ -300,14 +390,15 @@ footer {
 </main>
 
 <footer>
-    Fire in the Void Fleet Builder
+    Fire in the Void — Fleet Builder
 </footer>
+
 
 <script>
 
-// ============================================
+// =====================================================
 // SHIP PROFILES
-// ============================================
+// =====================================================
 
 const shipProfiles = {
     Heavy: {
@@ -348,141 +439,143 @@ const shipProfiles = {
 };
 
 
-// ============================================
-// GUN DECKS
-// ============================================
+// =====================================================
+// WEAPON PROFILES
+// =====================================================
 
-const gunDecks = {
+const weapons = {
     "Kinetic Artillery": {
         points: 10,
         location: "Broadside",
-        range: '18"',
+        range: 18,
         firepower: 4,
-        aim: "4+",
-        damage: 2
+        aim: 4,
+        damage: 2,
+        description: "Standard kinetic broadside weapon."
     },
 
     "Gatling Laser": {
         points: 5,
         location: "Broadside",
-        range: '24"',
+        range: 24,
         firepower: 6,
-        aim: "5+",
-        damage: 1
+        aim: 5,
+        damage: 1,
+        description: "Rapid-fire laser battery."
     },
 
     "Lance Battery": {
         points: 15,
         location: "Wing / Prow",
-        range: '30"',
+        range: 30,
         firepower: 1,
-        aim: "3+",
+        aim: 3,
         damage: 4,
-        special: "Deals 2 Damage against Force Shields."
+        description: "Deals 2 Damage against Force Shields."
     },
 
     "Plasma Cannonade": {
         points: 10,
         location: "Wing / Prow",
-        range: '24"',
+        range: 24,
         firepower: 2,
-        aim: "4+",
+        aim: 4,
         damage: 2,
-        special: "Deals 5 Damage against Force Shields."
+        description: "Deals 5 Damage against Force Shields."
     },
 
     "Fold Imploder": {
         points: 25,
-        location: "Prow (2 slots)",
-        range: '36"',
+        location: "Prow",
+        range: 36,
         firepower: 1,
         aim: "Special",
         damage: 9,
-        special: "Special attack. Defence Turrets cannot defend against it."
+        description: "Special attack. Defence Turrets cannot defend against it. Uses 2 Prow slots."
     },
 
     "Ensnarer Prow": {
         points: 0,
-        location: "Prow (replaces all prow slots)",
-        range: '12"',
+        location: "Prow",
+        range: 12,
         firepower: 2,
-        aim: "3+",
+        aim: 3,
         damage: "Not specified",
-        special: "If it hits, pull target up to 3 inches and immediately perform a Boarding Action."
+        description: "Destroyer Clan Capital Ship weapon. Replaces all Prow slots. On a hit, pull the target up to 3 inches and immediately perform a Boarding Action."
     }
 };
 
 
-// ============================================
-// OTHER DECKS
-// ============================================
+// =====================================================
+// OTHER DECK PROFILES
+// =====================================================
 
 const otherDecks = {
     "Crew Deck Pair": {
         points: 15,
-        location: "Broadside pair",
-        special: "+1 to Aim rolls for all Gun Decks on this ship."
+        location: "Pair",
+        description: "+1 to Aim rolls for all Gun Decks on this ship."
     },
 
     "Generator Deck Pair": {
         points: 15,
-        location: "Broadside pair",
-        special: "+10 Force Shields."
+        location: "Pair",
+        description: "+10 Force Shields."
     },
 
     "Armsmen Deck Pair": {
         points: 10,
-        location: "Broadside pair",
-        special: "+1 die during Boarding Actions."
+        location: "Pair",
+        description: "+1 die during Boarding Actions."
     },
 
     "Point Defence Battery Pair": {
         points: 15,
-        location: "Broadside pair",
-        special: "+3 Defensive Turrets."
+        location: "Pair",
+        description: "+3 Defensive Turrets."
     },
 
     "Ramming Prow": {
         points: 15,
-        location: "Prow (2 slots)",
-        special: "Deals an additional D6 Hull Damage when colliding with another ship."
+        location: "Prow",
+        description: "Uses 2 Prow slots. Adds D6 Hull Damage when colliding with another ship."
     },
 
     "Fighter Bay Pair": {
         points: 10,
-        location: "Broadside pair",
-        special: "Launches Fighter Ordnance."
+        location: "Pair",
+        description: "Launches Fighter Ordnance."
     },
 
     "Bomber Bay Pair": {
         points: 20,
-        location: "Broadside pair",
-        special: "Launches Bomber Ordnance."
+        location: "Pair",
+        description: "Launches Bomber Ordnance."
     },
 
     "Assault Craft Bay Pair": {
         points: 20,
-        location: "Broadside pair",
-        special: "Launches Assault Craft."
+        location: "Pair",
+        description: "Launches Assault Craft."
     },
 
     "Void Mine Bay Pair": {
         points: 10,
-        location: "Not Wing",
-        special: "Launches Void Mines."
+        location: "Pair",
+        description: "Launches Void Mines. Cannot be mounted on Wing slots."
     },
 
     "Torpedo Tubes": {
         points: 25,
         location: "Prow",
-        special: "Launches Torpedo Ordnance."
+        description: "Launches Torpedo Ordnance."
     }
 };
 
 
-// ============================================
-// FACTIONS
-// ============================================
+// =====================================================
+// FACTION RULES
+// =====================================================
 
 const factions = {
 
@@ -499,15 +592,15 @@ const factions = {
          "If a ship moves its full Movement value, it may make an additional 45-degree turn at the end of its movement."],
 
         ["Perfect Aim",
-         "Perfect Clan Capital Ships gain +1 to Aim rolls for prow-mounted Gun Decks."]
+         "Perfect Clan Capital Ships gain +1 to Aim rolls for Prow-mounted Gun Decks."]
     ],
 
     "Iron Clan": [
         ["Additional Armour Plating",
-         "A ship may gain +5 Hull Points, but loses 3 inches of Movement. Free upgrade."],
+         "Any ship may gain +5 Hull Points and lose 3 inches of Movement. Free upgrade."],
 
         ["Additional Gun Decks",
-         "A ship may gain one additional prow slot for 15 points. The Gun Deck itself must be purchased separately."]
+         "Any ship may purchase one additional Prow slot for 15 points."]
     ],
 
     "Wind Clan": [
@@ -520,7 +613,7 @@ const factions = {
 
     "Wolf Clan": [
         ["Pack Tactics",
-         "If another Wolf Clan ship is within 6 inches of the target during a Boarding Action, gain +1 to all boarding dice rolls."],
+         "During a Boarding Action, if another Wolf Clan ship is within 6 inches of the target, gain +1 to all boarding dice rolls."],
 
         ["A Wounded Beast",
          "Ships that have lost more than half their Hull Points gain +1 to Aim rolls for broadside Gun Decks."]
@@ -528,7 +621,7 @@ const factions = {
 
     "Imperial Clan": [
         ["Improved Aim",
-         "Broadside Kinetic Artillery may be upgraded for 10 points per ship. Those decks gain +1 Aim and +1 Firepower."],
+         "For 10 points per ship, upgrade all its broadside Kinetic Artillery. Those weapons gain +1 Firepower and +1 to Aim rolls."],
 
         ["Our Ship Is Our Fortress",
          "Imperial Clan Capital Ships gain +5 Hull Points."]
@@ -536,10 +629,10 @@ const factions = {
 
     "Terror Clan": [
         ["Slay the Weak",
-         "Gain +1 Firepower when firing at ships of a lighter class. Does not affect Fold Imploders."],
+         "All Gun Decks except Fold Imploders gain +1 Firepower when targeting ships of a lighter class."],
 
         ["Carrion Eaters",
-         "A ship that destroys an enemy through Boarding Actions restores D6-1 lost Hull Points."]
+         "A ship that destroys an enemy through Boarding Actions immediately restores D6-1 lost Hull Points."]
     ],
 
     "Blood Clan": [
@@ -582,7 +675,7 @@ const factions = {
          "All ships gain +2 dice during Boarding Actions."],
 
         ["Ensnarer Prow",
-         "Destroyer Capital Ships may take a free Ensnarer Prow, replacing all prow deck slots."]
+         "Destroyer Capital Ships may take a free Ensnarer Prow, replacing all Prow deck slots."]
     ],
 
     "Magi Clan": [
@@ -595,7 +688,7 @@ const factions = {
 
     "Lunar Clan": [
         ["Slaying of Beasts",
-         "Gain +1 Firepower when targeting ships of a heavier class."],
+         "All Gun Decks gain +1 Firepower when targeting a ship of a heavier class."],
 
         ["Speartip Assault",
          "Lunar Assault Craft may modify rolls on the Additional Damage Table by +1 or -1."]
@@ -630,7 +723,7 @@ const factions = {
          "When a Shadow Capital Ship has lost all Force Shields, it may become untargetable from outside 12 inches until it fires or launches ordnance."],
 
         ["Fire Ships",
-         "A ship may secretly be upgraded to a Fire Ship. When it loses its last Hull Point, it automatically explodes with a 6-inch radius."],
+         "A ship may be secretly upgraded to a Fire Ship. When it loses its last Hull Point, it automatically explodes with a 6-inch radius."],
 
         ["Sabotage",
          "Before the first turn, choose one enemy ship. It gains Engine Breach and Locked Velocity."]
@@ -646,41 +739,44 @@ const factions = {
 };
 
 
-// ============================================
+// =====================================================
 // FLEET DATA
-// ============================================
+// =====================================================
 
 let groups = [];
-let nextShipId = 1;
 let nextGroupId = 1;
+let nextShipId = 1;
+let nextDeckId = 1;
 
 
-// ============================================
+// =====================================================
 // INITIALIZATION
-// ============================================
+// =====================================================
 
 function initialize() {
-    const factionSelect = document.getElementById("faction");
+    const select = document.getElementById("faction");
 
     Object.keys(factions).forEach(name => {
         const option = document.createElement("option");
         option.value = name;
         option.textContent = name;
-        factionSelect.appendChild(option);
+        select.appendChild(option);
     });
 
-    renderProfiles();
-    renderDeckProfiles();
+    renderReferences();
     changeFaction();
     addGroup();
-    update();
+}
+
+function currentFaction() {
+    return document.getElementById("faction").value;
 }
 
 function changeFaction() {
-    const faction = document.getElementById("faction").value;
+    const faction = currentFaction();
     const container = document.getElementById("factionRules");
 
-    container.innerHTML = "<h3>" + faction + " Rules</h3>";
+    container.innerHTML = `<h3>${faction} — Faction Rules</h3>`;
 
     factions[faction].forEach(rule => {
         container.innerHTML += `
@@ -695,9 +791,9 @@ function changeFaction() {
 }
 
 
-// ============================================
+// =====================================================
 // BATTLE GROUPS
-// ============================================
+// =====================================================
 
 function addGroup() {
     groups.push({
@@ -716,9 +812,9 @@ function removeGroup(groupId) {
 }
 
 
-// ============================================
+// =====================================================
 // SHIPS
-// ============================================
+// =====================================================
 
 function addShip(groupId, type) {
     const group = groups.find(g => g.id === groupId);
@@ -736,55 +832,57 @@ function addShip(groupId, type) {
         decks: [],
         armour: false,
         extraProw: false,
+        imperialAim: false,
+        fireShip: false,
         mode: "Standard"
     });
 
     update();
 }
 
+function getShip(groupId, shipId) {
+    const group = groups.find(g => g.id === groupId);
+    return group?.ships.find(s => s.id === shipId);
+}
+
 function removeShip(groupId, shipId) {
     const group = groups.find(g => g.id === groupId);
+    if (!group) return;
+
     group.ships = group.ships.filter(s => s.id !== shipId);
     update();
 }
 
-function getShip(groupId, shipId) {
-    const group = groups.find(g => g.id === groupId);
-    return group.ships.find(s => s.id === shipId);
-}
+
+// =====================================================
+// CAPITAL SHIP SELECTION
+// =====================================================
+
 function setCapital(groupId, shipId, checked) {
     const group = groups.find(g => g.id === groupId);
-    const faction = document.getElementById("faction").value;
-
     if (!group) return;
 
-    const ship = group.ships.find(s => s.id === shipId);
+    const ship = getShip(groupId, shipId);
     if (!ship) return;
 
+    const maxCapitals = currentFaction() === "Iron Fist Clan" ? 2 : 1;
+
     if (checked) {
-        // Maximum number of Capital Ships
-        const maxCapitals = faction === "Iron Fist Clan" ? 2 : 1;
+        const existing = group.ships.filter(s => s.capital).length;
 
-        const currentCapitals = group.ships.filter(s => s.capital).length;
-
-        if (currentCapitals >= maxCapitals) {
+        if (existing >= maxCapitals) {
             alert(`This Battle Group may only have ${maxCapitals} Capital Ship(s).`);
             update();
             return;
         }
 
-        // Find the heaviest ship class in the Battle Group
-        const classRank = {
-            Light: 1,
-            Medium: 2,
-            Heavy: 3
-        };
+        const rank = { Light: 1, Medium: 2, Heavy: 3 };
 
         const heaviest = Math.max(
-            ...group.ships.map(s => classRank[s.type])
+            ...group.ships.map(s => rank[s.type])
         );
 
-        if (classRank[ship.type] !== heaviest) {
+        if (rank[ship.type] !== heaviest) {
             alert("A Capital Ship must be one of the heaviest ship classes in its Battle Group.");
             update();
             return;
@@ -795,272 +893,745 @@ function setCapital(groupId, shipId, checked) {
     update();
 }
 
-// ============================================
-// DECKS
-// ============================================
 
-function addDeck(groupId, shipId, deckName) {
+// =====================================================
+// SHIP UPGRADES
+// =====================================================
+
+function setUpgrade(groupId, shipId, property, value) {
     const ship = getShip(groupId, shipId);
     if (!ship) return;
 
-    const deck = gunDecks[deckName] || otherDecks[deckName];
+    ship[property] = value;
+    update();
+}
+
+
+// =====================================================
+// DECK INSTALLATION
+// =====================================================
+
+function addDeck(groupId, shipId) {
+    const ship = getShip(groupId, shipId);
+    if (!ship) return;
+
+    const select = document.getElementById(`deck-select-${shipId}`);
+    const sideSelect = document.getElementById(`deck-side-${shipId}`);
+
+    const name = select.value;
+    const side = sideSelect.value;
+
+    if (!name) return;
+
+    const profile = weapons[name] || otherDecks[name];
+    if (!profile) return;
+
+    if (name === "Ensnarer Prow") {
+        if (currentFaction() !== "Destroyer Clan" || !ship.capital) {
+            alert("The Ensnarer Prow is only available to Destroyer Clan Capital Ships.");
+            return;
+        }
+
+        if (ship.decks.some(d => d.name === "Ensnarer Prow")) {
+            alert("This ship already has an Ensnarer Prow.");
+            return;
+        }
+
+        if (ship.decks.some(d => d.location === "Prow")) {
+            alert("Remove the existing Prow decks first.");
+            return;
+        }
+
+        ship.decks.push({
+            id: nextDeckId++,
+            name,
+            location: "Prow",
+            forbidden: false
+        });
+
+        update();
+        return;
+    }
+
+    let location = profile.location;
+
+    if (location === "Broadside") {
+        location = side;
+        if (!location.includes("Broadside")) {
+            alert("Choose a Broadside location.");
+            return;
+        }
+    } else if (location === "Wing / Prow") {
+        location = side;
+        if (!location.includes("Wing") && location !== "Prow") {
+            alert("Choose a Wing or Prow location.");
+            return;
+        }
+    } else if (location === "Pair") {
+        location = "Pair";
+    } else if (location === "Prow") {
+        location = "Prow";
+    }
+
+    if (name === "Void Mine Bay Pair" && location !== "Pair") {
+        alert("Void Mine Bays cannot be installed on Wing slots.");
+        return;
+    }
+
+    if (!canInstallDeck(ship, name, location)) return;
+
+    ship.decks.push({
+        id: nextDeckId++,
+        name,
+        location,
+        forbidden: false
+    });
+
+    update();
+}
+
+function canInstallDeck(ship, name, location) {
+    if (name === "Fold Imploder" || name === "Ramming Prow") {
+        if (getAvailableSlots(ship, "Prow") < 2) {
+            alert("This deck requires 2 available Prow slots.");
+            return false;
+        }
+        return true;
+    }
+
+    if (location === "Prow") {
+        if (getAvailableSlots(ship, "Prow") < 1) {
+            alert("No Prow slots available.");
+            return false;
+        }
+    }
+
+    if (location === "Left Broadside" || location === "Right Broadside") {
+        if (getAvailableSlots(ship, location) < 1) {
+            alert("No slots available on that Broadside.");
+            return false;
+        }
+    }
+
+    if (location === "Left Wing" || location === "Right Wing") {
+        if (getAvailableSlots(ship, location) < 1) {
+            alert("No slots available on that Wing.");
+            return false;
+        }
+    }
+
+    if (location === "Pair") {
+        if (getAvailableSlots(ship, "Left Broadside") < 1 ||
+            getAvailableSlots(ship, "Right Broadside") < 1) {
+            alert("A paired deck needs one available slot on each Broadside.");
+            return false;
+        }
+    }
+
+    return true;
+}
+
+function removeDeck(groupId, shipId, deckId) {
+    const ship = getShip(groupId, shipId);
+    if (!ship) return;
+
+    ship.decks = ship.decks.filter(d => d.id !== deckId);
+    update();
+}
+
+function setForbidden(groupId, shipId, deckId, value) {
+    const ship = getShip(groupId, shipId);
+    if (!ship) return;
+
+    const deck = ship.decks.find(d => d.id === deckId);
     if (!deck) return;
 
-    const isProw = deck.location.includes("Prow");
-    const isBroadside = deck.location.includes("Broadside");
-    const isWing = deck.location.includes("Wing");
-
-    if (isProw && deckName === "Fold Imploder") {
-        const available = getSlots(ship, "prow");
-
-        if (available < 2) {
-            alert("Not enough prow slots for a Fold Imploder.");
-            return;
-        }
-    }
-
-    if (isProw && deckName === "Ramming Prow") {
-        if (getSlots(ship, "prow") < 2) {
-            alert("Not enough prow slots for a Ramming Prow.");
-            return;
-        }
-    }
-
-    if (isProw && deckName === "Torpedo Tubes") {
-        if (getSlots(ship, "prow") < 1) {
-            alert("No prow slots available.");
-            return;
-        }
-    }
-
-    if (deckName === "Ensnarer Prow") {
-        alert("The Ensnarer Prow replaces all prow slots.");
-        return;
-    }
-
-    if (isBroadside && !deckName.includes("Pair")) {
-        if (getSlots(ship, "broadside") < 1) {
-            alert("Not enough broadside slots.");
-            return;
-        }
-    }
-
-    if (isWing && getSlots(ship, "wing") < 1) {
-        alert("Not enough wing slots.");
-        return;
-    }
-
-    if (deckName.includes("Pair")) {
-        if (getSlots(ship, "broadside") < 1) {
-            alert("A paired deck needs one free slot on each broadside.");
-            return;
-        }
-    }
-
-    ship.decks.push(deckName);
+    deck.forbidden = value;
     update();
 }
 
-function removeDeck(groupId, shipId, index) {
-    const ship = getShip(groupId, shipId);
-    if (!ship) return;
 
-    ship.decks.splice(index, 1);
-    update();
+// =====================================================
+// SLOT CALCULATIONS
+// =====================================================
+
+function getMaxSlots(ship, location) {
+    const p = shipProfiles[ship.type];
+
+    if (location === "Prow") {
+        let amount = p.prow;
+
+        if (ship.extraProw) amount += 1;
+
+        if (ship.mode === "Assault" && ship.type !== "Light") {
+            amount += 1;
+        }
+
+        if (ship.decks.some(d => d.name === "Ensnarer Prow")) {
+            return 0;
+        }
+
+        return amount;
+    }
+
+    if (location === "Left Broadside" || location === "Right Broadside") {
+        if (ship.mode === "Assault") return 0;
+
+        let amount = p.broadside;
+
+        if (ship.mode === "Broadside") {
+            amount += ship.type === "Light" ? 1 : 2;
+        }
+
+        return amount;
+    }
+
+    if (location === "Left Wing" || location === "Right Wing") {
+        if (ship.mode === "Broadside") return 0;
+
+        let amount = p.wing;
+
+        if (ship.mode === "Assault") amount += 1;
+
+        return amount;
+    }
+
+    return 0;
 }
 
-function getSlots(ship, location) {
-    const profile = shipProfiles[ship.type];
-
-    let maximum = profile[location];
-
-    if (location === "prow" && ship.extraProw) {
-        maximum += 1;
-    }
-
-    if (ship.mode === "Broadside" && location === "broadside") {
-        maximum += ship.type === "Light" ? 1 : 2;
-    }
-
-    if (ship.mode === "Broadside" && location === "wing") {
-        maximum = 0;
-    }
-
-    if (ship.mode === "Assault" && location === "broadside") {
-        maximum = 0;
-    }
-
-    if (ship.mode === "Assault" && location === "wing") {
-        maximum += 1;
-    }
-
+function getUsedSlots(ship, location) {
     let used = 0;
 
-    ship.decks.forEach(name => {
-        const deck = gunDecks[name] || otherDecks[name];
-        if (!deck) return;
-
-        if (deck.location.includes("Prow") && location === "prow") {
-            used += name === "Fold Imploder" || name === "Ramming Prow" ? 2 : 1;
-        }
-
-        if (deck.location.includes("Broadside") && location === "broadside") {
-            used += name.includes("Pair") ? 1 : 1;
-        }
-
-        if (deck.location.includes("Wing") && location === "wing") {
+    ship.decks.forEach(deck => {
+        if (deck.location === location) {
             used += 1;
         }
+
+        if (deck.location === "Pair" &&
+            (location === "Left Broadside" || location === "Right Broadside")) {
+            used += 1;
+        }
+
+        if (deck.location === "Prow" && location === "Prow") {
+            used += (deck.name === "Fold Imploder" || deck.name === "Ramming Prow")
+                ? 2 : 1;
+        }
     });
 
-    return maximum - used;
+    return used;
+}
+
+function getAvailableSlots(ship, location) {
+    return getMaxSlots(ship, location) - getUsedSlots(ship, location);
 }
 
 
-// ============================================
+// =====================================================
+// EFFECTIVE SHIP PROFILE
+// =====================================================
+
+function getEffectiveShip(ship) {
+    const faction = currentFaction();
+    const base = shipProfiles[ship.type];
+
+    let hull = base.hull;
+    let shields = base.shields;
+    let movement = base.movement;
+    let turrets = base.turrets;
+
+    // Iron Clan armour
+    if (ship.armour) {
+        hull += 5;
+        movement -= 3;
+    }
+
+    // Wind Clan
+    if (faction === "Wind Clan") {
+        movement += 3;
+    }
+
+    // Magi Clan
+    if (faction === "Magi Clan") {
+        shields += 3;
+    }
+
+    // Imperial Capital Ship bonus
+    if (faction === "Imperial Clan" && ship.capital) {
+        hull += 5;
+    }
+
+    // Deck bonuses
+    ship.decks.forEach(deck => {
+        if (deck.name === "Generator Deck Pair") shields += 10;
+        if (deck.name === "Point Defence Battery Pair") turrets += 3;
+    });
+
+    return {
+        hull,
+        shields,
+        movement,
+        turrets,
+        baseHull: base.hull,
+        baseShields: base.shields,
+        baseMovement: base.movement,
+        baseTurrets: base.turrets,
+        prow: getMaxSlots(ship, "Prow"),
+        leftBroadside: getMaxSlots(ship, "Left Broadside"),
+        rightBroadside: getMaxSlots(ship, "Right Broadside"),
+        leftWing: getMaxSlots(ship, "Left Wing"),
+        rightWing: getMaxSlots(ship, "Right Wing")
+    };
+}
+
+
+// =====================================================
+// EFFECTIVE WEAPON PROFILE
+// =====================================================
+
+function getEffectiveWeapon(ship, deck) {
+    const base = weapons[deck.name];
+
+    if (!base) return null;
+
+    let range = base.range;
+    let firepower = base.firepower;
+    let aim = base.aim;
+    let damage = base.damage;
+
+    const faction = currentFaction();
+
+    // Crew Decks: +1 to Aim rolls
+    const crewBonus = ship.decks.some(d => d.name === "Crew Deck Pair");
+
+    if (typeof aim === "number" && crewBonus) {
+        aim -= 1;
+    }
+
+    // Imperial Clan: Improved Aim
+    if (faction === "Imperial Clan" &&
+        ship.imperialAim &&
+        deck.name === "Kinetic Artillery" &&
+        (deck.location === "Left Broadside" || deck.location === "Right Broadside")) {
+        firepower += 1;
+        aim -= 1;
+    }
+
+    // Wind Clan: Gatling Laser Aim
+    if (faction === "Wind Clan" && deck.name === "Gatling Laser") {
+        aim -= 1;
+    }
+
+    // First Clan: Forbidden Weaponry
+    if (faction === "First Clan" && deck.forbidden) {
+        firepower += 1;
+        damage += 1;
+    }
+
+    // Fire Clan: Lance damage
+    if (faction === "Fire Clan" && deck.name === "Lance Battery") {
+        damage += 1;
+    }
+
+    // Perfect Clan: Capital Prow Aim
+    if (faction === "Perfect Clan" && ship.capital &&
+        deck.location === "Prow" && typeof aim === "number") {
+        aim -= 1;
+    }
+
+    // Iron Fist Clan: Capital broadside range
+    if (faction === "Iron Fist Clan" && ship.capital &&
+        (deck.location === "Left Broadside" || deck.location === "Right Broadside")) {
+        range += 6;
+    }
+
+    let special = base.description || "";
+
+    if (faction === "Terror Clan") {
+        special += " Against lighter ships: +1 Firepower.";
+    }
+
+    if (faction === "Lunar Clan") {
+        special += " Against heavier ships: +1 Firepower.";
+    }
+
+    if (faction === "Wolf Clan" &&
+        (deck.location === "Left Broadside" || deck.location === "Right Broadside")) {
+        special += " If this ship has lost more than half its Hull: +1 to Aim rolls.";
+    }
+
+    if (faction === "Death Clan" &&
+        (deck.location === "Left Broadside" || deck.location === "Right Broadside")) {
+        special += " If this ship is below half its starting Hull: +2 to Aim rolls.";
+    }
+
+    if (faction === "Blood Clan" &&
+        (deck.location === "Left Broadside" || deck.location === "Right Broadside")) {
+        special += " Blood in the Void may temporarily grant +1 Firepower.";
+    }
+
+    if (faction === "First Clan" && deck.forbidden) {
+        special += " Forbidden Weaponry: after firing, roll a D6. On a 1, this ship takes 2 Hull Damage.";
+    }
+
+    return {
+        range,
+        firepower,
+        aim: typeof aim === "number" ? aim + "+" : aim,
+        damage,
+        special
+    };
+}
+
+
+// =====================================================
 // POINTS
-// ============================================
+// =====================================================
 
 function shipPoints(ship) {
-    let points = shipProfiles[ship.type].points;
+    let total = shipProfiles[ship.type].points;
 
-    ship.decks.forEach(name => {
-        const deck = gunDecks[name] || otherDecks[name];
-        if (deck) points += deck.points;
+    ship.decks.forEach(deck => {
+        const profile = weapons[deck.name] || otherDecks[deck.name];
+        if (profile) total += profile.points;
     });
 
-    if (ship.armour) {
-        points += 0;
-    }
+    if (ship.extraProw) total += 15;
 
-    if (ship.extraProw) {
-        points += 15;
-    }
-
-    if (ship.decks.includes("Ensnarer Prow")) {
-        points += 0;
-    }
-
-    if (document.getElementById("faction").value === "First Clan") {
-        // Forbidden Weaponry is not automatically applied.
-    }
-
-    return points;
-}
-
-function totalPoints() {
-    let total = 0;
-
-    groups.forEach(group => {
-        group.ships.forEach(ship => {
-            total += shipPoints(ship);
-        });
-    });
+    if (ship.imperialAim) total += 10;
 
     return total;
 }
 
+function totalPoints() {
+    return groups.reduce((sum, group) =>
+        sum + group.ships.reduce((shipSum, ship) =>
+            shipSum + shipPoints(ship), 0), 0);
+}
 
-// ============================================
-// RENDERING
-// ============================================
+
+// =====================================================
+// RENDER SHIP UPGRADES
+// =====================================================
+
+function renderShipUpgrades(group, ship) {
+    const faction = currentFaction();
+    let html = `<div class="upgrade-box"><h4>Faction Upgrades</h4>`;
+
+    if (faction === "Iron Clan") {
+        html += `
+            <label>
+                <input type="checkbox" ${ship.armour ? "checked" : ""}
+                    onchange="setUpgrade(${group.id}, ${ship.id}, 'armour', this.checked)">
+                Additional Armour Plating — +5 Hull, -3 Movement (Free)
+            </label>
+
+            <label>
+                <input type="checkbox" ${ship.extraProw ? "checked" : ""}
+                    onchange="setUpgrade(${group.id}, ${ship.id}, 'extraProw', this.checked)">
+                Additional Prow Slot (+15 pts)
+            </label>
+        `;
+    }
+
+    if (faction === "Imperial Clan") {
+        html += `
+            <label>
+                <input type="checkbox" ${ship.imperialAim ? "checked" : ""}
+                    onchange="setUpgrade(${group.id}, ${ship.id}, 'imperialAim', this.checked)">
+                Improved Aim — Upgrade all Broadside Kinetic Artillery (+10 pts)
+            </label>
+        `;
+    }
+
+    if (faction === "Empire of Light") {
+        html += `
+            <label>Mission Optimization</label>
+            <select onchange="setUpgrade(${group.id}, ${ship.id}, 'mode', this.value)">
+                <option value="Standard" ${ship.mode === "Standard" ? "selected" : ""}>Standard</option>
+                <option value="Broadside" ${ship.mode === "Broadside" ? "selected" : ""}>Broadside Mode</option>
+                <option value="Assault" ${ship.mode === "Assault" ? "selected" : ""}>Assault Mode</option>
+            </select>
+        `;
+    }
+
+    if (faction === "Shadow Clan") {
+        html += `
+            <label>
+                <input type="checkbox" ${ship.fireShip ? "checked" : ""}
+                    onchange="setUpgrade(${group.id}, ${ship.id}, 'fireShip', this.checked)">
+                Fire Ship — Secret upgrade (cost not specified)
+            </label>
+        `;
+    }
+
+    if (faction === "Destroyer Clan" && ship.capital) {
+        html += `
+            <p class="muted">
+                This Capital Ship may take a free Ensnarer Prow.
+                Add it using the deck selector below.
+            </p>
+        `;
+    }
+
+    if (faction === "First Clan") {
+        html += `
+            <p class="muted">
+                Forbidden Weaponry can be selected individually on each Gun Deck below.
+            </p>
+        `;
+    }
+
+    if (faction === "Iron Fist Clan" && ship.capital) {
+        html += `
+            <p class="muted">
+                Capital Ship bonus: +6 inches Range on Broadside Gun Decks.
+            </p>
+        `;
+    }
+
+    if (faction === "Imperial Clan" && ship.capital) {
+        html += `
+            <p class="muted">
+                Capital Ship bonus: +5 Hull Points.
+            </p>
+        `;
+    }
+
+    html += `</div>`;
+    return html;
+}
+
+
+// =====================================================
+// RENDER SHIP DATASHEET
+// =====================================================
+
+function renderShipDatasheet(group, ship) {
+    const p = getEffectiveShip(ship);
+    const points = shipPoints(ship);
+
+    let html = `
+        <div class="datasheet">
+            <div class="datasheet-title">
+                ${escapeHTML(ship.name)} — ${ship.type.toUpperCase()} CLASS
+            </div>
+
+            <div class="stats">
+                <div class="stat"><strong>${p.hull}</strong><span>Hull</span></div>
+                <div class="stat"><strong>${p.shields}</strong><span>Force Shields</span></div>
+                <div class="stat"><strong>${p.movement}"</strong><span>Movement</span></div>
+                <div class="stat"><strong>${p.turrets}</strong><span>Defensive Turrets</span></div>
+            </div>
+
+            <div class="profile-section">
+                <strong>Deck Slots</strong>
+                <div class="muted">
+                    Prow: ${p.prow}<br>
+                    Left Broadside: ${p.leftBroadside} |
+                    Right Broadside: ${p.rightBroadside}<br>
+                    Left Wing: ${p.leftWing} |
+                    Right Wing: ${p.rightWing}
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <strong>Base Profile</strong>
+                <div class="muted">
+                    Hull: ${p.baseHull} |
+                    Shields: ${p.baseShields} |
+                    Movement: ${p.baseMovement}" |
+                    Turrets: ${p.baseTurrets}<br>
+                    Base Size: ${shipProfiles[ship.type].base}
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <strong>Points Cost: ${points} pts</strong>
+            </div>
+
+            <div class="profile-section">
+                <h4>Weapons & Decks</h4>
+                ${renderInstalledDecks(group, ship)}
+            </div>
+        </div>
+    `;
+
+    return html;
+}
+
+function renderInstalledDecks(group, ship) {
+    if (ship.decks.length === 0) {
+        return `<p class="muted">No weapons or decks installed.</p>`;
+    }
+
+    let html = "";
+
+    ship.decks.forEach(deck => {
+        const weapon = weapons[deck.name];
+
+        if (weapon) {
+            const effective = getEffectiveWeapon(ship, deck);
+
+            html += `
+                <div class="weapon">
+                    <h4>${deck.name}</h4>
+                    <div class="muted">${deck.location}</div>
+
+                    <div class="weapon-stats">
+                        <div class="weapon-stat">
+                            <strong>${effective.range}"</strong>
+                            <span>Range</span>
+                        </div>
+
+                        <div class="weapon-stat">
+                            <strong>${effective.firepower}</strong>
+                            <span>Firepower</span>
+                        </div>
+
+                        <div class="weapon-stat">
+                            <strong>${effective.aim}</strong>
+                            <span>Aim</span>
+                        </div>
+
+                        <div class="weapon-stat">
+                            <strong>${effective.damage}</strong>
+                            <span>Damage</span>
+                        </div>
+                    </div>
+
+                    <div class="weapon-description">
+                        ${effective.special}
+                    </div>
+
+                    ${currentFaction() === "First Clan" && deck.name !== "Ensnarer Prow" ? `
+                        <label>
+                            <input type="checkbox" ${deck.forbidden ? "checked" : ""}
+                                onchange="setForbidden(${group.id}, ${ship.id}, ${deck.id}, this.checked)">
+                            Forbidden Weaponry (+1 Firepower, +1 Damage; dangerous feedback)
+                        </label>
+                    ` : ""}
+
+                    <button class="remove"
+                        onclick="removeDeck(${group.id}, ${ship.id}, ${deck.id})">
+                        Remove Weapon
+                    </button>
+                </div>
+            `;
+        } else {
+            const profile = otherDecks[deck.name];
+
+            html += `
+                <div class="weapon">
+                    <h4>${deck.name}</h4>
+                    <div class="muted">${deck.location}</div>
+                    <p>${profile.description}</p>
+                    <button class="remove"
+                        onclick="removeDeck(${group.id}, ${ship.id}, ${deck.id})">
+                        Remove Deck
+                    </button>
+                </div>
+            `;
+        }
+    });
+
+    return html;
+}
+
+
+// =====================================================
+// RENDER SHIPS AND GROUPS
+// =====================================================
 
 function renderGroups() {
     const container = document.getElementById("groups");
     container.innerHTML = "";
 
-    groups.forEach((group, groupIndex) => {
+    groups.forEach((group, index) => {
         let html = `
             <div class="panel">
-                <h3>Battle Group ${groupIndex + 1}</h3>
+                <h3>Battle Group ${index + 1}</h3>
                 <p class="muted">${group.ships.length} / 10 ships</p>
 
-                <div class="grid">
-                    <button onclick="addShip(${group.id}, 'Heavy')">+ Heavy Ship (120 pts)</button>
-                    <button onclick="addShip(${group.id}, 'Medium')">+ Medium Ship (90 pts)</button>
-                    <button onclick="addShip(${group.id}, 'Light')">+ Light Ship (60 pts)</button>
+                <div class="grid no-print">
+                    <button onclick="addShip(${group.id}, 'Heavy')">+ Heavy Ship — 120 pts</button>
+                    <button onclick="addShip(${group.id}, 'Medium')">+ Medium Ship — 90 pts</button>
+                    <button onclick="addShip(${group.id}, 'Light')">+ Light Ship — 60 pts</button>
                 </div>
         `;
 
         group.ships.forEach(ship => {
-            const profile = shipProfiles[ship.type];
-
             html += `
                 <div class="ship ${ship.capital ? "capital" : ""}">
-                    <h3>${ship.name}</h3>
-                    <small>${ship.type} Class — ${shipPoints(ship)} points</small>
+                    <div class="ship-header">
+                        <div>
+                            <h3>${escapeHTML(ship.name)}</h3>
+                            <div class="ship-type">
+                                ${ship.type} Class — ${shipPoints(ship)} pts
+                                ${ship.capital ? " — CAPITAL SHIP" : ""}
+                            </div>
+                        </div>
+                    </div>
 
                     <label>Ship Name</label>
-                    <input value="${escapeHtml(ship.name)}"
-                        onchange="getShip(${group.id}, ${ship.id}).name=this.value; update();">
-
-                    <div class="stats">
-                        <div class="stat"><strong>${profile.hull + (ship.armour ? 5 : 0)}</strong>Hull</div>
-                        <div class="stat"><strong>${profile.shields}</strong>Shields</div>
-                        <div class="stat"><strong>${profile.movement}</strong>Move</div>
-                        <div class="stat"><strong>${profile.turrets}</strong>Turrets</div>
-                    </div>
-
-                    <p class="muted">
-                        Prow: ${getSlots(ship, "prow")} available |
-                        Wing: ${getSlots(ship, "wing")} available |
-                        Broadside: ${getSlots(ship, "broadside")} available
-                    </p>
+                    <input value="${escapeHTML(ship.name)}"
+                        onchange="setShipName(${group.id}, ${ship.id}, this.value)">
 
                     <label>
-                        <input type="checkbox" style="width:auto"
-                            ${ship.capital ? "checked" : ""}
+                        <input type="checkbox" ${ship.capital ? "checked" : ""}
                             onchange="setCapital(${group.id}, ${ship.id}, this.checked)">
-                        Capital Ship
+                        Designate as Capital Ship
                     </label>
 
-                    ${renderShipUpgrades(group.id, ship)}
+                    ${renderShipUpgrades(group, ship)}
 
-                    <label>Add Gun Deck</label>
-                    <select id="gun-${ship.id}">
-                        <option value="">Select a Gun Deck</option>
-                        ${Object.keys(gunDecks).filter(n => n !== "Ensnarer Prow").map(n =>
-                            `<option value="${n}">${n} (${gunDecks[n].points} pts)</option>`
-                        ).join("")}
-                    </select>
-                    <button onclick="addDeck(${group.id}, ${ship.id}, document.getElementById('gun-${ship.id}').value)">
-                        Add Gun Deck
-                    </button>
+                    <div class="upgrade-box no-print">
+                        <h4>Add Weapons & Decks</h4>
 
-                    <label>Add Other Deck</label>
-                    <select id="other-${ship.id}">
-                        <option value="">Select a Deck</option>
-                        ${Object.keys(otherDecks).map(n =>
-                            `<option value="${n}">${n} (${otherDecks[n].points} pts)</option>`
-                        ).join("")}
-                    </select>
-                    <button onclick="addDeck(${group.id}, ${ship.id}, document.getElementById('other-${ship.id}').value)">
-                        Add Deck
-                    </button>
+                        <label>Weapon / Deck</label>
+                        <select id="deck-select-${ship.id}">
+                            <option value="">Select a weapon or deck</option>
 
-                    <div class="deck-list">
-                        <strong>Installed Decks</strong>
-                        ${
-                            ship.decks.length
-                            ? ship.decks.map((name, i) => `
-                                <div class="deck-entry">
-                                    <span>${name}</span>
-                                    <button class="remove"
-                                        onclick="removeDeck(${group.id}, ${ship.id}, ${i})">Remove</button>
-                                </div>
-                            `).join("")
-                            : '<p class="muted">No decks installed.</p>'
-                        }
+                            <optgroup label="Gun Decks">
+                                ${Object.keys(weapons).map(name =>
+                                    `<option value="${name}">${name} — ${weapons[name].points} pts</option>`
+                                ).join("")}
+                            </optgroup>
+
+                            <optgroup label="Other Decks">
+                                ${Object.keys(otherDecks).map(name =>
+                                    `<option value="${name}">${name} — ${otherDecks[name].points} pts</option>`
+                                ).join("")}
+                            </optgroup>
+                        </select>
+
+                        <label>Installation Location</label>
+                        <select id="deck-side-${ship.id}">
+                            <option value="Left Broadside">Left Broadside</option>
+                            <option value="Right Broadside">Right Broadside</option>
+                            <option value="Left Wing">Left Wing</option>
+                            <option value="Right Wing">Right Wing</option>
+                            <option value="Prow">Prow</option>
+                            <option value="Pair">Broadside Pair (one on each side)</option>
+                        </select>
+
+                        <button class="primary"
+                            onclick="addDeck(${group.id}, ${ship.id})">
+                            + Install Deck
+                        </button>
                     </div>
 
-                    <button class="remove"
-                        onclick="removeShip(${group.id}, ${ship.id})">Remove Ship</button>
+                    ${renderShipDatasheet(group, ship)}
+
+                    <button class="remove no-print"
+                        onclick="removeShip(${group.id}, ${ship.id})">
+                        Remove Ship
+                    </button>
                 </div>
             `;
         });
 
         html += `
-                <button class="remove" onclick="removeGroup(${group.id})">
+                <button class="remove no-print" onclick="removeGroup(${group.id})">
                     Remove Battle Group
                 </button>
             </div>
@@ -1070,122 +1641,86 @@ function renderGroups() {
     });
 }
 
-function renderShipUpgrades(groupId, ship) {
-    const faction = document.getElementById("faction").value;
+function setShipName(groupId, shipId, name) {
+    const ship = getShip(groupId, shipId);
+    if (!ship) return;
 
-    let html = "";
-
-    if (faction === "Iron Clan") {
-        html += `
-            <label>
-                <input type="checkbox" style="width:auto"
-                    ${ship.armour ? "checked" : ""}
-                    onchange="getShip(${groupId}, ${ship.id}).armour=this.checked; update();">
-                Additional Armour Plating (+5 Hull, -3 Movement) — Free
-            </label>
-
-            <label>
-                <input type="checkbox" style="width:auto"
-                    ${ship.extraProw ? "checked" : ""}
-                    onchange="getShip(${groupId}, ${ship.id}).extraProw=this.checked; update();">
-                Additional Prow Slot (+15 pts)
-            </label>
-        `;
-    }
-
-    if (faction === "Empire of Light") {
-        html += `
-            <label>Mission Optimization</label>
-            <select onchange="getShip(${groupId}, ${ship.id}).mode=this.value; update();">
-                <option value="Standard" ${ship.mode === "Standard" ? "selected" : ""}>Standard</option>
-                <option value="Broadside" ${ship.mode === "Broadside" ? "selected" : ""}>Broadside Mode</option>
-                <option value="Assault" ${ship.mode === "Assault" ? "selected" : ""}>Assault Mode</option>
-            </select>
-        `;
-    }
-
-    return html;
+    ship.name = name;
+    update();
 }
 
-function renderProfiles() {
-    const container = document.getElementById("profiles");
-    container.innerHTML = "";
+
+// =====================================================
+// REFERENCE PROFILES
+// =====================================================
+
+function renderReferences() {
+    const ships = document.getElementById("shipReference");
+    const deckContainer = document.getElementById("weaponReference");
+
+    ships.innerHTML = "";
 
     Object.entries(shipProfiles).forEach(([name, p]) => {
-        container.innerHTML += `
+        ships.innerHTML += `
             <div class="rule">
                 <strong>${name} Ship — ${p.points} points</strong>
                 <div class="stats">
-                    <div class="stat"><strong>${p.hull}</strong>Hull</div>
-                    <div class="stat"><strong>${p.shields}</strong>Shields</div>
-                    <div class="stat"><strong>${p.movement}"</strong>Movement</div>
-                    <div class="stat"><strong>${p.turrets}</strong>Turrets</div>
+                    <div class="stat"><strong>${p.hull}</strong><span>Hull</span></div>
+                    <div class="stat"><strong>${p.shields}</strong><span>Shields</span></div>
+                    <div class="stat"><strong>${p.movement}"</strong><span>Movement</span></div>
+                    <div class="stat"><strong>${p.turrets}</strong><span>Turrets</span></div>
                 </div>
-                Prow Slots: ${p.prow} |
-                Wing Slots: ${p.wing} per side |
+                Prow Slots: ${p.prow}<br>
+                Wing Slots: ${p.wing} per side<br>
                 Broadside Slots: ${p.broadside} per side<br>
                 Base: ${p.base}
             </div>
         `;
     });
-}
 
-function renderDeckProfiles() {
-    const container = document.getElementById("deckProfiles");
-    container.innerHTML = "<h3>Gun Decks</h3>";
+    deckContainer.innerHTML = "<h3>Gun Decks</h3>";
 
-    Object.entries(gunDecks).forEach(([name, d]) => {
-        container.innerHTML += `
+    Object.entries(weapons).forEach(([name, w]) => {
+        deckContainer.innerHTML += `
             <div class="rule">
-                <strong>${name} — ${d.points} points</strong><br>
-                Location: ${d.location}<br>
-                Range: ${d.range} |
-                Firepower: ${d.firepower} |
-                Aim: ${d.aim} |
-                Damage: ${d.damage}<br>
-                ${d.special || ""}
+                <strong>${name} — ${w.points} points</strong><br>
+                Location: ${w.location}<br>
+                Range: ${w.range}" |
+                Firepower: ${w.firepower} |
+                Aim: ${w.aim === "Special" ? "Special" : w.aim + "+"} |
+                Damage: ${w.damage}<br>
+                ${w.description}
             </div>
         `;
     });
 
-    container.innerHTML += "<h3>Other Decks</h3>";
+    deckContainer.innerHTML += "<h3>Other Decks</h3>";
 
     Object.entries(otherDecks).forEach(([name, d]) => {
-        container.innerHTML += `
+        deckContainer.innerHTML += `
             <div class="rule">
                 <strong>${name} — ${d.points} points</strong><br>
                 Location: ${d.location}<br>
-                ${d.special}
+                ${d.description}
             </div>
         `;
     });
 }
 
 
-// ============================================
-// VALIDATION AND UPDATE
-// ============================================
+// =====================================================
+// VALIDATION
+// =====================================================
 
-function update() {
-    renderGroups();
-
-    const points = totalPoints();
-    const limit = Number(document.getElementById("pointsLimit").value) || 0;
-
-    const ships = groups.reduce((sum, group) => sum + group.ships.length, 0);
-
-    document.getElementById("total").textContent = points;
-    document.getElementById("remaining").textContent = limit - points;
-    document.getElementById("shipCount").textContent = ships;
-    document.getElementById("groupCount").textContent = groups.length;
-
+function validateFleet() {
     const errors = [];
+    const faction = currentFaction();
 
     groups.forEach((group, index) => {
         const number = group.ships.length;
 
         if (number < 3 || number > 10) {
-            errors.push(`Battle Group ${index + 1} must contain 3–10 ships.`);
+            errors.push(`Battle Group ${index + 1}: must contain 3–10 ships.`);
         }
 
         const heavy = group.ships.filter(s => s.type === "Heavy").length;
@@ -1196,7 +1731,6 @@ function update() {
         if (medium > 3) errors.push(`Battle Group ${index + 1}: maximum 3 Medium ships.`);
         if (light > 5) errors.push(`Battle Group ${index + 1}: maximum 5 Light ships.`);
 
-        const faction = document.getElementById("faction").value;
         const capitalLimit = faction === "Iron Fist Clan" ? 2 : 1;
         const capitals = group.ships.filter(s => s.capital);
 
@@ -1204,24 +1738,67 @@ function update() {
             errors.push(`Battle Group ${index + 1}: designate ${capitalLimit} Capital Ship(s).`);
         }
 
-        if (capitals.length > 0) {
-            const heaviest = Math.min(
-                ...group.ships.map(s => ["Light", "Medium", "Heavy"].indexOf(s.type))
-            );
+        if (group.ships.length > 0) {
+            const rank = { Light: 1, Medium: 2, Heavy: 3 };
+            const heaviest = Math.max(...group.ships.map(s => rank[s.type]));
 
-            if (capitals.some(s => ["Light", "Medium", "Heavy"].indexOf(s.type) !== heaviest)) {
+            if (capitals.some(s => rank[s.type] !== heaviest)) {
                 errors.push(`Battle Group ${index + 1}: Capital Ships must be of the heaviest class present.`);
             }
         }
+
+        group.ships.forEach(ship => {
+            if (ship.extraProw && faction !== "Iron Clan") {
+                errors.push(`${ship.name}: Additional Prow Slot is only available to Iron Clan.`);
+            }
+
+            if (ship.imperialAim && faction !== "Imperial Clan") {
+                errors.push(`${ship.name}: Improved Aim is only available to Imperial Clan.`);
+            }
+
+            if (ship.armour && faction !== "Iron Clan") {
+                errors.push(`${ship.name}: Additional Armour Plating is only available to Iron Clan.`);
+            }
+
+            if (ship.fireShip && faction !== "Shadow Clan") {
+                errors.push(`${ship.name}: Fire Ship is only available to Shadow Clan.`);
+            }
+        });
     });
 
-    if (points > limit) errors.push("Fleet exceeds the points limit.");
+    const limit = Number(document.getElementById("pointsLimit").value) || 0;
 
+    if (totalPoints() > limit) {
+        errors.push("Fleet exceeds the points limit.");
+    }
+
+    return errors;
+}
+
+
+// =====================================================
+// UPDATE
+// =====================================================
+
+function update() {
+    renderGroups();
+
+    const points = totalPoints();
+    const limit = Number(document.getElementById("pointsLimit").value) || 0;
+
+    const shipCount = groups.reduce((sum, g) => sum + g.ships.length, 0);
+
+    document.getElementById("totalPoints").textContent = points;
+    document.getElementById("remainingPoints").textContent = limit - points;
+    document.getElementById("shipCount").textContent = shipCount;
+    document.getElementById("groupCount").textContent = groups.length;
+
+    const errors = validateFleet();
     const validation = document.getElementById("validation");
 
     if (errors.length) {
         validation.className = "warning";
-        validation.innerHTML = errors.map(e => "⚠ " + e).join("<br>");
+        validation.innerHTML = errors.map(e => "⚠ " + escapeHTML(e)).join("<br>");
     } else {
         validation.className = "success";
         validation.textContent = "Fleet construction is valid.";
@@ -1229,14 +1806,14 @@ function update() {
 }
 
 
-// ============================================
+// =====================================================
 // EXPORT / IMPORT
-// ============================================
+// =====================================================
 
 function exportFleet() {
     const data = {
         fleetName: document.getElementById("fleetName").value,
-        faction: document.getElementById("faction").value,
+        faction: currentFaction(),
         pointsLimit: document.getElementById("pointsLimit").value,
         groups: groups
     };
@@ -1272,24 +1849,32 @@ function importFleet(event) {
 
             groups = data.groups || [];
 
-            nextGroupId = Math.max(0, ...groups.map(g => g.id)) + 1;
+            nextGroupId = Math.max(0, ...groups.map(g => g.id || 0)) + 1;
 
-            const allShips = groups.flatMap(g => g.ships);
-            nextShipId = Math.max(0, ...allShips.map(s => s.id)) + 1;
+            const allShips = groups.flatMap(g => g.ships || []);
+            nextShipId = Math.max(0, ...allShips.map(s => s.id || 0)) + 1;
+
+            const allDecks = allShips.flatMap(s => s.decks || []);
+            nextDeckId = Math.max(0, ...allDecks.map(d => d.id || 0)) + 1;
 
             changeFaction();
             update();
 
-            alert("Fleet imported.");
-        } catch {
-            alert("Invalid fleet file.");
+            alert("Fleet imported successfully.");
+        } catch (error) {
+            alert("Could not import this fleet file.");
         }
     };
 
     reader.readAsText(file);
 }
 
-function escapeHtml(value) {
+
+// =====================================================
+// UTILITY
+// =====================================================
+
+function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, char => ({
         "&": "&amp;",
         "<": "&lt;",
@@ -1299,6 +1884,8 @@ function escapeHtml(value) {
     })[char]);
 }
 
+
+// START
 initialize();
 
 </script>
