@@ -1039,17 +1039,27 @@ function removeDeck(groupId, shipId, deckId) {
     update();
 }
 
-function setForbidden(groupId, shipId, deckId, value) {
+function setForbiddenGroup(
+    groupId,
+    shipId,
+    deckName,
+    location,
+    value
+) {
     const ship = getShip(groupId, shipId);
     if (!ship) return;
 
-    const deck = ship.decks.find(d => d.id === deckId);
-    if (!deck) return;
+    ship.decks.forEach(deck => {
+        if (
+            deck.name === deckName &&
+            deck.location === location
+        ) {
+            deck.forbidden = value;
+        }
+    });
 
-    deck.forbidden = value;
     update();
 }
-
 
 // =====================================================
 // SLOT CALCULATIONS
@@ -1464,74 +1474,114 @@ function renderInstalledDecks(group, ship) {
         return `<p class="muted">No weapons or decks installed.</p>`;
     }
 
-    let html = "";
+    // Group identical decks together
+    const grouped = new Map();
 
     ship.decks.forEach(deck => {
-        const weapon = weapons[deck.name];
+        const key = [
+            deck.name,
+            deck.location,
+            deck.forbidden ? "forbidden" : "normal"
+        ].join("|");
+
+        if (!grouped.has(key)) {
+            grouped.set(key, {
+                name: deck.name,
+                location: deck.location,
+                forbidden: deck.forbidden,
+                decks: []
+            });
+        }
+
+        grouped.get(key).decks.push(deck);
+    });
+
+    let html = "";
+
+    grouped.forEach(groupedDeck => {
+        const count = groupedDeck.decks.length;
+        const representative = groupedDeck.decks[0];
+        const weapon = weapons[groupedDeck.name];
+
+        html += `
+            <div class="weapon">
+                <h4>
+                    ${groupedDeck.name} — ${groupedDeck.location}
+                    (${count}x)
+                </h4>
+        `;
 
         if (weapon) {
-            const effective = getEffectiveWeapon(ship, deck);
+            const effective = getEffectiveWeapon(ship, representative);
 
             html += `
-                <div class="weapon">
-                    <h4>${deck.name}</h4>
-                    <div class="muted">${deck.location}</div>
-
-                    <div class="weapon-stats">
-                        <div class="weapon-stat">
-                            <strong>${effective.range}"</strong>
-                            <span>Range</span>
-                        </div>
-
-                        <div class="weapon-stat">
-                            <strong>${effective.firepower}</strong>
-                            <span>Firepower</span>
-                        </div>
-
-                        <div class="weapon-stat">
-                            <strong>${effective.aim}</strong>
-                            <span>Aim</span>
-                        </div>
-
-                        <div class="weapon-stat">
-                            <strong>${effective.damage}</strong>
-                            <span>Damage</span>
-                        </div>
+                <div class="weapon-stats">
+                    <div class="weapon-stat">
+                        <strong>${effective.range}"</strong>
+                        <span>Range</span>
                     </div>
 
-                    <div class="weapon-description">
-                        ${effective.special}
+                    <div class="weapon-stat">
+                        <strong>${effective.firepower}</strong>
+                        <span>Firepower</span>
                     </div>
 
-                    ${currentFaction() === "First Clan" && deck.name !== "Ensnarer Prow" ? `
-                        <label>
-                            <input type="checkbox" ${deck.forbidden ? "checked" : ""}
-                                onchange="setForbidden(${group.id}, ${ship.id}, ${deck.id}, this.checked)">
-                            Forbidden Weaponry (+1 Firepower, +1 Damage; dangerous feedback)
-                        </label>
-                    ` : ""}
+                    <div class="weapon-stat">
+                        <strong>${effective.aim}</strong>
+                        <span>Aim</span>
+                    </div>
 
-                    <button class="remove"
-                        onclick="removeDeck(${group.id}, ${ship.id}, ${deck.id})">
-                        Remove Weapon
-                    </button>
+                    <div class="weapon-stat">
+                        <strong>${effective.damage}</strong>
+                        <span>Damage</span>
+                    </div>
+                </div>
+
+                <div class="weapon-description">
+                    ${effective.special}
                 </div>
             `;
+
+            if (currentFaction() === "First Clan" &&
+                groupedDeck.name !== "Ensnarer Prow") {
+
+                html += `
+                    <label>
+                        <input type="checkbox"
+                            ${groupedDeck.forbidden ? "checked" : ""}
+                            onchange="setForbiddenGroup(
+                                ${group.id},
+                                ${ship.id},
+                                '${groupedDeck.name}',
+                                '${groupedDeck.location}',
+                                this.checked
+                            )">
+                        Forbidden Weaponry
+                        (+1 Firepower, +1 Damage)
+                    </label>
+                `;
+            }
         } else {
-            const profile = otherDecks[deck.name];
+            const profile = otherDecks[groupedDeck.name];
 
             html += `
-                <div class="weapon">
-                    <h4>${deck.name}</h4>
-                    <div class="muted">${deck.location}</div>
-                    <p>${profile.description}</p>
-                    <button class="remove"
-                        onclick="removeDeck(${group.id}, ${ship.id}, ${deck.id})">
-                        Remove Deck
-                    </button>
+                <div class="weapon-description">
+                    ${profile.description}
                 </div>
             `;
         }
+
+        html += `
+                <button class="remove"
+                    onclick="removeDeck(
+                        ${group.id},
+                        ${ship.id},
+                        ${representative.id}
+                    )">
+                    Remove one
+                </button>
+            </div>
+        `;
     });
 
     return html;
