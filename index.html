@@ -379,9 +379,10 @@ footer {
 
 <section class="panel">
     <h2>Export / Import Fleet</h2>
-
     <button class="primary" onclick="exportFleet()">Export Fleet JSON</button>
-    <button onclick="window.print()">Print Fleet</button>
+    <button onclick="printFleet()">Print Fleet List</button>
+    <button onclick="copyFleetText()">Copy Fleet as Text</button>
+
 
     <label>Import Fleet JSON</label>
     <input type="file" id="importFile" accept=".json" onchange="importFleet(event)">
@@ -1859,7 +1860,266 @@ function update() {
 // =====================================================
 // EXPORT / IMPORT
 // =====================================================
+// =====================================================
+// TEXT FLEET LIST
+// =====================================================
 
+function generateFleetText() {
+    const fleetName = document.getElementById("fleetName").value;
+    const faction = currentFaction();
+    const limit = Number(document.getElementById("pointsLimit").value) || 0;
+    const points = totalPoints();
+
+    let lines = [];
+
+    // Fleet header
+    lines.push("========================================");
+    lines.push(fleetName.toUpperCase());
+    lines.push("========================================");
+    lines.push(`Faction: ${faction}`);
+    lines.push(`Points: ${points} / ${limit} pts`);
+    lines.push(`Ships: ${groups.reduce((sum, g) => sum + g.ships.length, 0)}`);
+    lines.push(`Battle Groups: ${groups.length}`);
+    lines.push("");
+
+    // Battle Groups
+    groups.forEach((group, groupIndex) => {
+        lines.push("----------------------------------------");
+        lines.push(`BATTLE GROUP ${groupIndex + 1}`);
+        lines.push("----------------------------------------");
+
+        if (group.ships.length === 0) {
+            lines.push("  No ships in this Battle Group.");
+            lines.push("");
+            return;
+        }
+
+        group.ships.forEach(ship => {
+            const profile = getEffectiveShip(ship);
+            const shipCost = shipPoints(ship);
+
+            lines.push("");
+            lines.push(`${ship.name} — ${ship.type.toUpperCase()} CLASS`);
+            lines.push(`  ${shipCost} pts${ship.capital ? " — CAPITAL SHIP" : ""}`);
+
+            // Ship stats
+            lines.push(
+                `  Hull: ${profile.hull} | Shields: ${profile.shields} | ` +
+                `Movement: ${profile.movement}" | Turrets: ${profile.turrets}`
+            );
+
+            // Ship upgrades
+            const upgrades = [];
+
+            if (ship.armour) upgrades.push("Additional Armour Plating");
+            if (ship.extraProw) upgrades.push("Additional Prow Slot (+15 pts)");
+            if (ship.imperialAim) upgrades.push("Improved Aim (+10 pts)");
+            if (ship.fireShip) upgrades.push("Fire Ship");
+            if (ship.mode && ship.mode !== "Standard") {
+                upgrades.push(`${ship.mode} Mode`);
+            }
+
+            if (upgrades.length > 0) {
+                lines.push(`  Upgrades: ${upgrades.join(", ")}`);
+            }
+
+            // Installed decks
+            if (ship.decks.length === 0) {
+                lines.push("  Weapons & Decks: None");
+            } else {
+                lines.push("  Weapons & Decks:");
+
+                // Group identical decks
+                const groupedDecks = new Map();
+
+                ship.decks.forEach(deck => {
+                    const key = [
+                        deck.name,
+                        deck.location,
+                        deck.forbidden ? "forbidden" : "normal"
+                    ].join("|");
+
+                    if (!groupedDecks.has(key)) {
+                        groupedDecks.set(key, {
+                            name: deck.name,
+                            location: deck.location,
+                            forbidden: deck.forbidden,
+                            count: 0
+                        });
+                    }
+
+                    groupedDecks.get(key).count++;
+                });
+
+                groupedDecks.forEach(deck => {
+                    const countText = deck.count > 1
+                        ? ` (${deck.count}x)`
+                        : "";
+
+                    const forbiddenText = deck.forbidden
+                        ? " [Forbidden Weaponry]"
+                        : "";
+
+                    const weapon = weapons[deck.name];
+
+                    if (weapon) {
+                        const representative = ship.decks.find(d =>
+                            d.name === deck.name &&
+                            d.location === deck.location &&
+                            d.forbidden === deck.forbidden
+                        );
+
+                        const effective = getEffectiveWeapon(ship, representative);
+
+                        lines.push(
+                            `    - ${deck.name} — ${deck.location}${countText}${forbiddenText}`
+                        );
+
+                        lines.push(
+                            `      Range: ${effective.range}" | ` +
+                            `Firepower: ${effective.firepower} | ` +
+                            `Aim: ${effective.aim} | ` +
+                            `Damage: ${effective.damage}`
+                        );
+
+                        if (effective.special) {
+                            lines.push(`      Special: ${effective.special}`);
+                        }
+                    } else {
+                        const other = otherDecks[deck.name];
+
+                        lines.push(
+                            `    - ${deck.name} — ${deck.location}${countText}`
+                        );
+
+                        if (other) {
+                            lines.push(`      ${other.description}`);
+                        }
+                    }
+                });
+            }
+
+            lines.push("");
+        });
+    });
+
+    // Fleet total
+    lines.push("========================================");
+    lines.push(`TOTAL: ${points} / ${limit} POINTS`);
+    lines.push("========================================");
+
+    const errors = validateFleet();
+
+    if (errors.length > 0) {
+        lines.push("");
+        lines.push("FLEET WARNINGS:");
+        errors.forEach(error => lines.push(`- ${error}`));
+    } else {
+        lines.push("");
+        lines.push("Fleet construction is valid.");
+    }
+
+    return lines.join("\n");
+}
+
+
+// =====================================================
+// PRINT FLEET LIST
+// =====================================================
+
+function printFleet() {
+    const text = generateFleetText();
+
+    const printWindow = window.open("", "_blank");
+
+    if (!printWindow) {
+        alert("The print window was blocked. Please allow pop-ups for this page.");
+        return;
+    }
+
+    printWindow.document.open();
+    printWindow.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Fleet List</title>
+            <meta charset="UTF-8">
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    color: #111;
+                    background: white;
+                    max-width: 850px;
+                    margin: 30px auto;
+                    padding: 20px;
+                }
+
+                pre {
+                    white-space: pre-wrap;
+                    overflow-wrap: break-word;
+                    font-family: "Courier New", monospace;
+                    font-size: 12px;
+                    line-height: 1.45;
+                }
+
+                @media print {
+                    body {
+                        margin: 0;
+                        padding: 0;
+                    }
+                }
+            </style>
+        </head>
+        <body>
+            <pre>${escapeHTML(text)}</pre>
+            <script>
+                window.onload = function() {
+                    window.focus();
+                    window.print();
+                };
+            <\/script>
+        </body>
+        </html>
+    `);
+    printWindow.document.close();
+}
+
+
+// =====================================================
+// COPY FLEET AS TEXT
+// =====================================================
+
+async function copyFleetText() {
+    const text = generateFleetText();
+
+    try {
+        await navigator.clipboard.writeText(text);
+        alert("Fleet list copied to clipboard!");
+    } catch (error) {
+        // Fallback for browsers where Clipboard API is unavailable
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+
+        document.body.appendChild(textarea);
+        textarea.select();
+
+        try {
+            const successful = document.execCommand("copy");
+
+            if (successful) {
+                alert("Fleet list copied to clipboard!");
+            } else {
+                alert("Copy failed. Please try using the print option.");
+            }
+        } catch (fallbackError) {
+            alert("Copy failed. Please try using the print option.");
+        }
+
+        document.body.removeChild(textarea);
+    }
+}
 function exportFleet() {
     const data = {
         fleetName: document.getElementById("fleetName").value,
